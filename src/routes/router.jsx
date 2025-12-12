@@ -2,11 +2,18 @@ import { createBrowserRouter } from "react-router-dom";
 import HomeLayout from "../layouts/HomeLayout";
 import AuthLayout from "../layouts/AuthLayout";
 import ErrorPage from "../pages/Error/ErrorPage";
+
 import Home from "../pages/Home/Home";
 import Services from "../pages/Services/Services";
+import About from "../pages/About/About";
+import Dashboard from "../pages/Dashboard/Dashboard";
+import Booking from "../pages/Booking/Booking";
+
 import Login from "../pages/Auth/Login";
 import Register from "../pages/Auth/Register";
+
 import PrivateRoute from "./PrivateRoute";
+import Contact from "../pages/Contact/Contact";
 
 export const router = createBrowserRouter([
   {
@@ -16,13 +23,23 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Home /> },
       { path: "services", element: <Services /> },
+      { path: "about", element: <About /> },
+      { path: "contact", element: <Contact /> },
 
-      // Example private route placeholder (use later)
       {
         path: "booking/:id",
         element: (
           <PrivateRoute>
-            <div className="p-6">Booking page placeholder</div>
+            <Booking />
+          </PrivateRoute>
+        ),
+      },
+
+      {
+        path: "dashboard",
+        element: (
+          <PrivateRoute>
+            <Dashboard />
           </PrivateRoute>
         ),
       },

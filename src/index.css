@@ -1,3 +1,54 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* nicer page background */
+.page-bg {
+  @apply bg-gradient-to-b from-slate-100 via-white to-white;
+}
+
+/* section spacing */
+.section {
+  @apply py-12 md:py-16;
+}
+
+/* subtle hover lift */
+.hover-lift {
+  @apply transition duration-300 hover:-translate-y-1 hover:shadow-lg;
+}
+
+/* skeleton shimmer */
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.06) 25%,
+    rgba(0, 0, 0, 0.1) 37%,
+    rgba(0, 0, 0, 0.06) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
+
+/* container */
+.container-max {
+  @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* buttons (SAFE with DaisyUI) */
+.btn-soft {
+  @apply btn rounded-xl;
+}
+
+/* Let DaisyUI handle hover/active/focus + contrast */
+.btn-primary-soft {
+  @apply btn btn-primary rounded-xl;
+}
+
+.btn-outline-soft {
+  @apply btn btn-outline rounded-xl border-base-300;
+}

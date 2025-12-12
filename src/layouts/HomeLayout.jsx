@@ -7,7 +7,9 @@ export default function HomeLayout() {
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <main className="flex-1">
-        <Outlet />
+        <div className="container-max">
+          <Outlet />
+        </div>
       </main>
       <Footer />
     </div>

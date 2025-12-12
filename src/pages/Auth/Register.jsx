@@ -8,11 +8,10 @@ export default function Register() {
 
   const handleRegister = async (e) => {
     e.preventDefault();
-    const form = e.target;
-    const name = form.name.value;
-    const photo = form.photo.value; // later you’ll upload to ImageBB/Cloudinary
-    const email = form.email.value;
-    const password = form.password.value;
+    const name = e.target.name.value;
+    const photo = e.target.photo.value;
+    const email = e.target.email.value;
+    const password = e.target.password.value;
 
     try {
       await register(email, password);
@@ -25,54 +24,55 @@ export default function Register() {
   };
 
   return (
-    <div className="rounded-3xl border-2 border-black p-8 bg-base-100 shadow-[8px_8px_0_0_#000]">
-      <h1 className="text-3xl font-black">Register</h1>
-      <p className="mt-2 opacity-70">Create account to book services.</p>
+    <div className="card-soft p-8 md:p-10">
+      <h1 className="text-3xl font-black tracking-tight">Create account</h1>
+      <p className="mt-2 opacity-70">Start booking services in minutes.</p>
 
-      <form onSubmit={handleRegister} className="mt-6 space-y-4">
+      <form onSubmit={handleRegister} className="mt-7 space-y-4">
         <div>
-          <label className="font-semibold">Name</label>
+          <label className="text-sm font-semibold">Full name</label>
           <input
             name="name"
-            className="input input-bordered w-full border-2 border-black rounded-2xl"
+            className="input input-bordered w-full rounded-xl mt-2"
             required
           />
         </div>
+
         <div>
-          <label className="font-semibold">Photo URL</label>
+          <label className="text-sm font-semibold">Photo URL (optional)</label>
           <input
             name="photo"
-            className="input input-bordered w-full border-2 border-black rounded-2xl"
-            placeholder="Later use ImageBB/Cloudinary URL"
+            className="input input-bordered w-full rounded-xl mt-2"
+            placeholder="Later: ImageBB/Cloudinary URL"
           />
         </div>
+
         <div>
-          <label className="font-semibold">Email</label>
+          <label className="text-sm font-semibold">Email</label>
           <input
             name="email"
             type="email"
-            className="input input-bordered w-full border-2 border-black rounded-2xl"
+            className="input input-bordered w-full rounded-xl mt-2"
             required
           />
         </div>
+
         <div>
-          <label className="font-semibold">Password</label>
+          <label className="text-sm font-semibold">Password</label>
           <input
             name="password"
             type="password"
-            className="input input-bordered w-full border-2 border-black rounded-2xl"
+            className="input input-bordered w-full rounded-xl mt-2"
             required
           />
         </div>
 
-        <button className="btn w-full rounded-2xl border-2 border-black bg-base-100 shadow-[6px_6px_0_0_#000]">
-          Register
-        </button>
+        <button className="btn-primary-soft w-full">Create account</button>
       </form>
 
-      <p className="mt-4 text-sm opacity-70">
+      <p className="mt-6 text-sm opacity-70">
         Already have an account?{" "}
-        <Link to="/auth/login" className="link">
+        <Link to="/auth/login" className="link link-hover font-semibold">
           Login
         </Link>
       </p>
