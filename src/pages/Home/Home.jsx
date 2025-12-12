@@ -1,137 +1,187 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import ServiceCard from "../../components/ServiceCard";
+import services from "../../data/services.mock.json";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 18 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55 } },
+};
 
 export default function Home() {
   return (
-    <div>
-      {/* Hero */}
-      <section className="bg-[#E6E7FF] border-b-2 border-black">
-        <div className="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-10 items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="badge badge-outline border-black">* HELLO!</div>
-            <h1 className="mt-4 text-5xl font-black leading-tight">
-              Smart Home & Ceremony{" "}
-              <span className="underline decoration-4">Decor</span> Booking.
+    <div className="page-bg">
+      {/* HERO */}
+      <section className="section">
+        <div className="container-max grid lg:grid-cols-2 gap-10 items-center">
+          <motion.div variants={fadeUp} initial="hidden" animate="show">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full border border-base-300 bg-base-100">
+              ✨ Smart Booking • Premium Decor
+            </span>
+
+            <h1 className="mt-5 text-4xl md:text-5xl font-black tracking-tight leading-tight">
+              Book home & ceremony decoration
+              <span className="block text-neutral/60">
+                fast, organized, and beautiful.
+              </span>
             </h1>
-            <p className="mt-4 text-base-content/80">
-              Browse services, pick a time slot, pay securely, and track your
-              project status.
+
+            <p className="mt-4 text-base md:text-lg opacity-80 max-w-xl">
+              Explore packages, pick a time slot, choose consultation or on-site
+              service, pay securely, and track your project progress from start
+              to finish.
             </p>
 
-            <div className="mt-6 flex gap-3">
+            <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 to="/services"
-                className="btn rounded-2xl border-2 border-black bg-base-100 shadow-[6px_6px_0_0_#000]"
+                className="btn btn-primary text-white rounded-xl"
               >
                 Book Decoration Service
               </Link>
-              <Link
-                to="/services"
-                className="btn btn-ghost rounded-2xl border-2 border-black"
-              >
-                See Packages
+              <Link to="/services" className="btn btn-outline rounded-xl">
+                Explore Packages
               </Link>
+            </div>
+
+            {/* Stats */}
+            <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-xl">
+              {[
+                { k: "4.8", v: "Average rating" },
+                { k: "500+", v: "Projects done" },
+                { k: "24/7", v: "Status updates" },
+              ].map((s) => (
+                <div
+                  key={s.k}
+                  className="card bg-base-100 border border-base-200 rounded-2xl p-4"
+                >
+                  <p className="text-xl font-black">{s.k}</p>
+                  <p className="text-xs opacity-70 mt-1">{s.v}</p>
+                </div>
+              ))}
             </div>
           </motion.div>
 
-          {/* Right “card” (photo/illustration later) */}
-          <div className="flex justify-center">
-            <div className="w-full max-w-md rounded-[28px] border-2 border-black bg-[#B7A7FF]/40 shadow-[8px_8px_0_0_#000] p-6">
-              <div className="h-64 rounded-2xl border-2 border-black bg-base-100 grid place-items-center">
-                <span className="opacity-60">Hero Image / Illustration</span>
+          {/* Hero right: featured + mini grid */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.55 }}
+            className="lg:justify-self-end w-full"
+          >
+            <div className="grid gap-6">
+              <div className="card bg-base-100 border border-base-200 rounded-2xl overflow-hidden">
+                <div className="p-5 flex items-center justify-between">
+                  <p className="font-semibold">Featured Package</p>
+                  <span className="badge badge-success badge-outline">New</span>
+                </div>
+
+                <div className="px-5 pb-5">
+                  <div className="h-52 rounded-2xl bg-base-200 overflow-hidden">
+                    <img
+                      src={services[0].image}
+                      alt="featured"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+
+                  <div className="mt-4 flex items-start justify-between gap-4">
+                    <div>
+                      <p className="font-black text-lg">{services[0].name}</p>
+                      <p className="text-sm opacity-70">
+                        Floral • Lighting • Stage • Seating
+                      </p>
+                    </div>
+                    <p className="font-black text-lg">
+                      ৳ {services[0].startingFrom.toLocaleString()}+
+                    </p>
+                  </div>
+
+                  <div className="mt-4 flex gap-2 flex-wrap">
+                    {["Assigned", "Planning", "Setup", "Completed"].map((t) => (
+                      <span
+                        key={t}
+                        className="badge badge-ghost border border-base-300"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+
+                  <Link
+                    to="/services"
+                    className="btn btn-neutral text-white w-full rounded-xl mt-5"
+                  >
+                    View details
+                  </Link>
+                </div>
               </div>
-              <div className="mt-4 flex justify-between">
-                <span className="badge border-black">Home</span>
-                <span className="badge border-black">Wedding</span>
-                <span className="badge border-black">Office</span>
+
+              {/* Mini highlight cards */}
+              <div className="grid sm:grid-cols-2 gap-4">
+                {[
+                  { t: "Consultation", d: "In-studio / Online" },
+                  { t: "On-site Service", d: "Team assigned by admin" },
+                ].map((x) => (
+                  <div
+                    key={x.t}
+                    className="card bg-base-100 border border-base-200 rounded-2xl p-5"
+                  >
+                    <p className="font-black text-white">{x.t}</p>
+                    <p className="text-sm opacity-70 mt-1 text-white">{x.d}</p>
+                  </div>
+                ))}
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Services preview (dynamic later) */}
-      <section className="max-w-6xl mx-auto px-4 py-14">
-        <div className="text-center">
-          <div className="badge badge-outline border-black">* SERVICES</div>
-          <h2 className="mt-3 text-4xl font-black">
-            Pick a package that matches your event.
-          </h2>
-        </div>
-
-        <div className="mt-10 grid md:grid-cols-2 gap-6">
-          {[
-            { title: "Wedding Decoration", bg: "bg-[#FDE2F3]" },
-            { title: "Home Interior Setup", bg: "bg-[#E7FCE0]" },
-            { title: "Office / Seminar", bg: "bg-[#DCEBFF]" },
-            { title: "Birthday / Surprise", bg: "bg-[#E6E7FF]" },
-          ].map((s) => (
-            <div
-              key={s.title}
-              className={`${s.bg} rounded-3xl border-2 border-black p-6 shadow-[6px_6px_0_0_#000]`}
-            >
-              <h3 className="text-xl font-black">{s.title}</h3>
-              <p className="mt-2 opacity-70">
-                Short description here. Later load from server and show price +
-                image.
+      {/* SERVICES PREVIEW */}
+      <section className="section">
+        <div className="container-max">
+          <div className="flex items-end justify-between gap-6 flex-wrap">
+            <div>
+              <p className="text-sm font-semibold opacity-70">Services</p>
+              <h2 className="text-3xl md:text-4xl font-black tracking-tight mt-1">
+                Choose a service that fits your event
+              </h2>
+              <p className="mt-2 opacity-70 max-w-2xl">
+                Modern packages, transparent pricing, and pro decorators—book in
+                minutes.
               </p>
-              <div className="mt-4">
-                <Link
-                  to="/services"
-                  className="btn btn-sm rounded-2xl border-2 border-black bg-base-100"
-                >
-                  Explore
-                </Link>
-              </div>
             </div>
-          ))}
-        </div>
-      </section>
 
-      {/* Decorators preview (dynamic later) */}
-      <section className="bg-base-100 border-y-2 border-black">
-        <div className="max-w-6xl mx-auto px-4 py-14">
-          <div className="text-center">
-            <div className="badge badge-outline border-black">
-              * TOP DECORATORS
-            </div>
-            <h2 className="mt-3 text-4xl font-black">
-              Trusted pros with specialties.
-            </h2>
+            <Link to="/services" className="btn btn-outline rounded-xl">
+              Browse all
+            </Link>
           </div>
 
-          <div className="mt-10 grid md:grid-cols-3 gap-6">
-            {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="rounded-3xl border-2 border-black p-6 shadow-[6px_6px_0_0_#000]"
-              >
-                <div className="h-14 w-14 rounded-full border-2 border-black bg-base-200" />
-                <h3 className="mt-4 font-black text-lg">Decorator {i}</h3>
-                <p className="text-sm opacity-70">
-                  Specialty: Wedding • Floral • Lighting
-                </p>
-                <p className="text-sm mt-2">⭐ 4.{i} / 5</p>
-              </div>
+          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 t">
+            {services.slice(0, 6).map((service) => (
+              <ServiceCard key={service.id} service={service} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Map Section (later React Leaflet) */}
-      <section className="max-w-6xl mx-auto px-4 py-14">
-        <div className="text-center">
-          <div className="badge badge-outline border-black">* COVERAGE MAP</div>
-          <h2 className="mt-3 text-4xl font-black">We cover your area.</h2>
-        </div>
-
-        <div className="mt-10 rounded-3xl border-2 border-black shadow-[8px_8px_0_0_#000] overflow-hidden">
-          <div className="h-72 bg-base-200 grid place-items-center">
-            React Leaflet Map will be here
+      {/* COVERAGE MAP placeholder */}
+      <section className="section">
+        <div className="container-max">
+          <div className="card bg-base-100 border border-base-200 rounded-2xl overflow-hidden">
+            <div className="p-6 md:p-8">
+              <p className="text-sm font-semibold opacity-70">Coverage</p>
+              <h3 className="text-2xl md:text-3xl font-black mt-1">
+                Service coverage map
+              </h3>
+              <p className="mt-2 opacity-70 max-w-2xl">
+                React Leaflet map will go here later (from backend coverage
+                areas).
+              </p>
+            </div>
+            <div className="h-72 bg-base-200 grid place-items-center">
+              <span className="opacity-60">Map Placeholder</span>
+            </div>
           </div>
         </div>
       </section>

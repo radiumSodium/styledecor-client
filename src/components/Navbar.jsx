@@ -2,21 +2,27 @@ import { Link, NavLink } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 
 const navClass = ({ isActive }) =>
-  `px-3 py-2 rounded-full font-medium ${
-    isActive ? "bg-base-200 border-2 border-black" : "hover:bg-base-200"
+  `px-3 py-2 rounded-lg text-sm font-medium transition ${
+    isActive ? "bg-base-200" : "hover:bg-base-200/70"
   }`;
 
 export default function Navbar() {
   const { user, logout } = useAuth();
 
   return (
-    <div className="border-b-2 border-black bg-base-100 sticky top-0 z-50">
-      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-        <Link to="/" className="text-2xl font-black tracking-tight">
-          StyleDecor
+    <header className="sticky top-0 z-50 bg-base-100/80 backdrop-blur border-b border-base-200">
+      <div className="container-max h-16 flex items-center justify-between">
+        <Link to="/" className="flex items-center gap-2">
+          <div className="h-9 w-9 rounded-xl bg-neutral text-neutral-content grid place-items-center font-black">
+            SD
+          </div>
+          <div className="leading-tight">
+            <p className="font-black tracking-tight">StyleDecor</p>
+            <p className="text-xs opacity-60 -mt-0.5">Home & Event Decor</p>
+          </div>
         </Link>
 
-        <div className="hidden md:flex items-center gap-2">
+        <nav className="hidden md:flex items-center gap-1">
           <NavLink to="/" className={navClass}>
             Home
           </NavLink>
@@ -34,27 +40,37 @@ export default function Navbar() {
               Dashboard
             </NavLink>
           )}
-        </div>
+        </nav>
 
         <div className="flex items-center gap-2">
           {!user ? (
             <Link
               to="/auth/login"
-              className="btn btn-sm rounded-2xl border-2 border-black bg-base-100 shadow-[4px_4px_0_0_#000]"
+              className="btn-primary-soft text-white btn-sm"
             >
               Login
             </Link>
           ) : (
             <div className="dropdown dropdown-end">
-              <label
-                tabIndex={0}
-                className="btn btn-sm rounded-2xl border-2 border-black bg-base-100"
-              >
-                {user?.displayName || "Profile"}
+              <label tabIndex={0} className="btn btn-ghost btn-sm rounded-xl">
+                <div className="flex items-center gap-2">
+                  <div className="h-8 w-8 rounded-full bg-base-200 overflow-hidden">
+                    {user?.photoURL ? (
+                      <img
+                        src={user.photoURL}
+                        alt="profile"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : null}
+                  </div>
+                  <span className="hidden sm:block text-sm font-medium">
+                    {user?.displayName || "Account"}
+                  </span>
+                </div>
               </label>
               <ul
                 tabIndex={0}
-                className="dropdown-content mt-3 p-2 menu bg-base-100 border-2 border-black rounded-2xl w-52 shadow-[6px_6px_0_0_#000]"
+                className="dropdown-content mt-3 p-2 menu bg-base-100 border border-base-200 rounded-xl w-52 shadow-lg"
               >
                 <li>
                   <Link to="/dashboard">Dashboard</Link>
@@ -67,6 +83,6 @@ export default function Navbar() {
           )}
         </div>
       </div>
-    </div>
+    </header>
   );
 }

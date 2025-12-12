@@ -1,28 +1,45 @@
 export default function Footer() {
   return (
-    <footer className="border-t-2 border-black bg-base-100">
-      <div className="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-6">
+    <footer className="border-t border-base-200 bg-base-100">
+      <div className="container-max py-12 grid md:grid-cols-4 gap-8">
         <div>
-          <h3 className="font-black text-lg">StyleDecor</h3>
+          <p className="font-black text-lg">StyleDecor</p>
           <p className="text-sm opacity-70 mt-2">
-            Smart home & ceremony decoration booking system.
+            Smart booking for home & ceremony decoration—packages, schedules,
+            payments, and status tracking.
           </p>
         </div>
 
         <div>
-          <h4 className="font-bold">Working Hours</h4>
-          <p className="text-sm opacity-70 mt-2">Sat–Thu: 10AM–8PM</p>
-          <p className="text-sm opacity-70">Fri: Closed</p>
+          <p className="font-semibold">Company</p>
+          <ul className="mt-3 space-y-2 text-sm opacity-70">
+            <li>About</li>
+            <li>Services</li>
+            <li>Process</li>
+            <li>Contact</li>
+          </ul>
         </div>
 
         <div>
-          <h4 className="font-bold">Contact</h4>
-          <p className="text-sm opacity-70 mt-2">support@styledecor.com</p>
-          <p className="text-sm opacity-70">Cumilla, Bangladesh</p>
+          <p className="font-semibold">Working Hours</p>
+          <ul className="mt-3 space-y-2 text-sm opacity-70">
+            <li>Sat–Thu: 10:00 – 20:00</li>
+            <li>Fri: Closed</li>
+            <li>Emergency support: Available</li>
+          </ul>
+        </div>
+
+        <div>
+          <p className="font-semibold">Contact</p>
+          <ul className="mt-3 space-y-2 text-sm opacity-70">
+            <li>Email: support@styledecor.com</li>
+            <li>Location: Cumilla, Bangladesh</li>
+            <li>Phone: +8801XXXXXXXXX</li>
+          </ul>
         </div>
       </div>
 
-      <div className="border-t-2 border-black py-4 text-center text-sm opacity-70">
+      <div className="border-t border-base-200 py-5 text-center text-sm opacity-70">
         © {new Date().getFullYear()} StyleDecor. All rights reserved.
       </div>
     </footer>
