@@ -5,52 +5,62 @@ import ErrorPage from "../pages/Error/ErrorPage";
 
 import Home from "../pages/Home/Home";
 import Services from "../pages/Services/Services";
+import ServiceDetails from "../pages/Services/ServiceDetails";
 import About from "../pages/About/About";
-import Dashboard from "../pages/Dashboard/Dashboard";
-import Booking from "../pages/Booking/Booking";
+import Contact from "../pages/Contact/Contact";
 
 import Login from "../pages/Auth/Login";
 import Register from "../pages/Auth/Register";
 
 import PrivateRoute from "./PrivateRoute";
-import Contact from "../pages/Contact/Contact";
+
+import DashboardLayout from "../pages/Dashboard/Dashboard";
+import MyProfile from "../pages/Dashboard/MyProfile";
+import MyBookings from "../pages/Dashboard/MyBookings";
+import PaymentHistory from "../pages/Dashboard/PaymentHistory";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     element: <HomeLayout />,
-    errorElement: <ErrorPage />,
+    errorElement: <ErrorPage />, // ✅ handles home + children errors
     children: [
       { index: true, element: <Home /> },
       { path: "services", element: <Services /> },
+      { path: "services/:id", element: <ServiceDetails /> },
       { path: "about", element: <About /> },
       { path: "contact", element: <Contact /> },
-
-      {
-        path: "booking/:id",
-        element: (
-          <PrivateRoute>
-            <Booking />
-          </PrivateRoute>
-        ),
-      },
-
-      {
-        path: "dashboard",
-        element: (
-          <PrivateRoute>
-            <Dashboard />
-          </PrivateRoute>
-        ),
-      },
     ],
   },
+
   {
     path: "/auth",
     element: <AuthLayout />,
+    errorElement: <ErrorPage />, // ✅ auth errors
     children: [
       { path: "login", element: <Login /> },
       { path: "register", element: <Register /> },
     ],
+  },
+
+  {
+    path: "/dashboard",
+    element: (
+      <PrivateRoute>
+        <DashboardLayout />
+      </PrivateRoute>
+    ),
+    errorElement: <ErrorPage />, // ✅ dashboard errors
+    children: [
+      { index: true, element: <MyProfile /> },
+      { path: "bookings", element: <MyBookings /> },
+      { path: "payments", element: <PaymentHistory /> },
+    ],
+  },
+
+  // ✅ GLOBAL FALLBACK (very important)
+  {
+    path: "*",
+    element: <ErrorPage />,
   },
 ]);

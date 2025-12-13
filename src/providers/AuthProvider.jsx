@@ -8,6 +8,7 @@ import {
   signOut,
   updateProfile,
 } from "firebase/auth";
+import axios from "axios";
 import { auth } from "../firebase/firebase.config";
 
 export const AuthContext = createContext(null);
@@ -17,6 +18,7 @@ export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  // auth methods
   const register = (email, password) =>
     createUserWithEmailAndPassword(auth, email, password);
 
@@ -25,16 +27,37 @@ export default function AuthProvider({ children }) {
 
   const googleLogin = () => signInWithPopup(auth, googleProvider);
 
-  const logout = () => signOut(auth);
+  const logout = async () => {
+    await signOut(auth);
+    localStorage.removeItem("access-token");
+  };
 
   const updateUserProfile = (name, photoURL) =>
     updateProfile(auth.currentUser, { displayName: name, photoURL });
 
+  // ✅ single listener: set user + handle JWT
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (currentUser) => {
+    const unsub = onAuthStateChanged(auth, async (currentUser) => {
       setUser(currentUser || null);
-      setLoading(false);
+
+      try {
+        if (currentUser?.email) {
+          const res = await axios.post(`${import.meta.env.VITE_API_URL}/jwt`, {
+            email: currentUser.email,
+          });
+          localStorage.setItem("access-token", res.data.token);
+        } else {
+          localStorage.removeItem("access-token");
+        }
+      } catch (err) {
+        // if server is down or jwt fails, don't crash app
+        localStorage.removeItem("access-token");
+        console.error("JWT error:", err?.message);
+      } finally {
+        setLoading(false);
+      }
     });
+
     return () => unsub();
   }, []);
 
