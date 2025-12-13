@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import ServiceCard from "../../components/ServiceCard";
 import services from "../../data/services.mock.json";
+import CoverageMap from "../../components/CoverageMap";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 18 },
@@ -179,8 +180,8 @@ export default function Home() {
                 areas).
               </p>
             </div>
-            <div className="h-72 bg-base-200 grid place-items-center">
-              <span className="opacity-60">Map Placeholder</span>
+            <div className="bg-base-200">
+              <CoverageMap />
             </div>
           </div>
         </div>

@@ -12,13 +12,12 @@ export default function ServiceCard({ service }) {
         <img
           src={service.image}
           alt={service.name}
-          className={`h-full w-full object-cover ${
+          className={`h-full w-full object-cover transition-opacity ${
             imgLoaded ? "opacity-100" : "opacity-0"
           }`}
           onLoad={() => setImgLoaded(true)}
         />
 
-        {/* gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-black/0 to-black/0" />
 
         <div className="absolute bottom-3 left-3 flex gap-2">
@@ -47,8 +46,8 @@ export default function ServiceCard({ service }) {
 
         <div className="mt-4 flex gap-2">
           <Link
-            to="/services"
-            className="btn btn-neutral text-white btn-sm rounded-xl flex-1"
+            to={`/services/${service.id}`}
+            className="btn btn-primary btn-sm rounded-xl flex-1"
           >
             View details
           </Link>
